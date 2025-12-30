@@ -1,0 +1,105 @@
+.bg-agenda{
+    background-color: var(--cor-azul);
+}
+
+
+.card-agenda, .card-agenda-modal {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+
+.card-agenda:hover, .card-agenda-modal:hover {
+  transform: translateY(-5px);
+}
+
+.agenda-img {
+  height: 180px;
+  overflow: hidden;
+}
+
+.agenda-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.agenda-info {
+  padding: 15px;
+}
+
+.agenda-title {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.agenda-data, .agenda-horario {
+  margin: 0 0 5px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Modal de eventos */
+.modal-agenda {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 20px;
+}
+
+.modal-content-agenda {
+  background: white;
+  border-radius: 16px;
+  max-width: 1200px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header-agenda {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 0 20px;
+}
+
+.modal-header-agenda h3 {
+  margin: 0;
+  color: #333;
+}
+
+.btn-close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.modal-body-agenda {
+  padding: 20px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .card-agenda {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .modal-content-agenda {
+    margin: 10px;
+  }
+}

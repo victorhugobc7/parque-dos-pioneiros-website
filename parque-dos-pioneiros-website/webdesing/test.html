@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PlanMOB - Layout Final</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      background-color: #fff;
+    }
+
+    /* NAVBAR FLUTUANTE - ESTILO DO PRINT */
+    .navbar-floating {
+      background-color: #fff;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      margin: 15px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo {
+      width: 80px;
+      height: 40px;
+      background-color: #000;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border-radius: 6px;
+    }
+
+    .navbar-nav {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .navbar-nav li {
+      margin: 0;
+    }
+
+    .navbar-nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .navbar-nav a:hover {
+      color: #007bff;
+      background-color: #f0f0f0;
+    }
+
+    /* SEÇÃO FULL HEIGHT */
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 100px;
+      box-sizing: border-box;
+    }
+
+    .section-white {
+      background-color: #fff;
+    }
+
+    .section-gray {
+      background-color: #ddd;
+    }
+
+    .section-darkgray {
+      background-color: #333;
+      color: white;
+    }
+
+    .section-blue {
+      background-color: #1e3a8a;
+      color: white;
+    }
+
+    .section-teal {
+      background-color: #4fd1c5;
+      color: #000;
+    }
+
+    .section-orange {
+      background-color: #f59e0b;
+      color: white;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+      line-height: 1.2;
+      color: inherit;
+    }
+
+    /* NOTÍCIAS - CARDS COM IMAGEM E TEXTO */
+    .noticias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .noticia-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background-color: #fff;
+      color: #333;
+      transition: transform 0.3s ease;
+    }
+
+    .noticia-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .noticia-img {
+      width: 100%;
+      height: 200px;
+      background-color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 1.5rem;
+      font-weight: bold;
+      position: relative;
+    }
+
+    .noticia-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      padding: 20px;
+      color: white;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .btn-more-news {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #f59e0b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .btn-more-news:hover {
+      background-color: #d97706;
+    }
+
+    /* AGENDAS - CARDS COM INFO */
+    .agendas-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .agenda-card {
+      width: 300px;
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .agenda-header {
+      background-color: #fbbf24;
+      color: #000;
+      padding: 10px;
+      border-radius: 8px 8px 0 0;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .agenda-body {
+      padding: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    .btn-eventos {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #eee;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #333;
+      transition: background-color 0.2s;
+    }
+
+    .btn-eventos:hover {
+      background-color: #ddd;
+    }
+
+    /* O PROGRAMA & PARQUE DOS PIONEIROS - LAYOUT COM IMAGEM E TEXTO */
+    .content-row {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .text-col {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .image-col {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      max-width: 400px;
+      height: 300px;
+      background-color: #e0e0e0;
+      border: 2px solid #bbb;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    /* FASES - TIMELINE */
+    .fases-timeline {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .fase-item {
+      width: 200px;
+      text-align: center;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .fase-item:hover {
+      transform: scale(1.05);
+    }
+
+    .fase-number {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+
+    .fase-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* CONSULTA ONLINE - FORMULÁRIO */
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-submit {
+      align-self: flex-start;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background-color: #0056b3;
+    }
+
+    /* DOCUMENTOS - TABELA */
+    .documents-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .documents-table th,
+    .documents-table td {
+      padding: 12px;
+      text-align: left;
+      border: 1px solid #ccc;
+    }
+
+    .documents-table th {
+      background-color: #eee;
+      font-weight: 600;
+    }
+
+    .documents-table td:last-child {
+      text-align: right;
+    }
+
+    /* VÍDEOS - CARDS COM PLAY */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .video-card {
+      width: 100%;
+      height: 200px;
+      background-color: #f0f0f0;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: scale(1.02);
+    }
+
+    .video-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background-color: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #000;
+    }
+
+    /* RODAPÉ */
+    .footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .footer-section {
+      text-align: left;
+    }
+
+    .footer-section h5 {
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .footer-social {
+      font-size: 2rem;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 992px) {
+      .section {
+        padding: 60px 40px;
+      }
+      .content-row {
+        flex-direction: column;
+      }
+      .text-col, .image-col {
+        width: 100%;
+      }
+      .img-placeholder {
+        max-width: 100%;
+      }
+      .form-group {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+      .navbar-custom {
+        padding: 0.75rem 1rem;
+      }
+      .navbar-nav {
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR FLUTUANTE -->
+  <nav class="navbar-floating">
+    <div class="navbar-logo">LOGO</div>
+    <ul class="navbar-nav">
+      <li><a href="#programa">O Programa</a></li>
+      <li><a href="#parque">Parque dos Pioneiros</a></li>
+      <li><a href="#fases">Fases</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+      <li><a href="#noticias">Notícias</a></li>
+      <li><a href="#documentos">Documentos</a></li>
+      <li><a href="#consulta">Consulta Online</a></li>
+    </ul>
+  </nav>
+
+  <!-- SEÇÃO 1: SLIDE (FULL SCREEN) -->
+  <section id="slide" class="section section-gray mt-5">
+    <div style="text-align: center; font-size: 5rem; color: #aaa;">Slide</div>
+  </section>
+
+  <!-- SEÇÃO 2: NOTÍCIAS -->
+  <section id="noticias" class="section section-white">
+    <h1 class="section-title">Notícias</h1>
+    <div class="noticias-grid">
+      <div class="noticia-card" data-anime="fade-in">
+        <div class="noticia-img">Imagem 1</div>
+        <div class="noticia-overlay">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros leo. Duis sagittis odio sed ligula egestas.
+        </div>
+      </div>
+      <div class="noticia-card" data-anime="fade-in">
+        <div class="noticia-img">Imagem 2</div>
+        <div class="noticia-overlay">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros leo.
+        </div>
+      </div>
+      <div class="noticia-card" data-anime="fade-in">
+        <div class="noticia-img">Imagem 3</div>
+        <div class="noticia-overlay">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros leo.
+        </div>
+      </div>
+    </div>
+    <button class="btn-more-news">Mais notícias >></button>
+  </section>
+
+  <!-- SEÇÃO 3: O PROGRAMA -->
+  <section id="programa" class="section section-white">
+    <h1 class="section-title">O Programa</h1>
+    <div class="content-row">
+      <div class="image-col">
+        <div class="img-placeholder">Imagem do programa</div>
+      </div>
+      <div class="text-col">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros leo. Duis sagittis odio sed ligula egestas, iaculis dictum felis sollicitudin. Vestibulum leo eros, luctus eget nunc sit amet, porttitor porttitor diam. Integer vel neque sed neque molestie rutrum et ac magna. Cras id erat id magna tincidunt elementum semper vel lorem. Maecenas euismod sollicitudin neque et feugiat. Curabitur facilisis, augue non laoreet tempus, nunc lacus viverra dolor, a varius tellus purus eu est. Vestibulum hendrerit diam ut sapien sagittis euismod. Suspendisse tincidunt, urna quis consequat imperdiet, ex orci venenatis purus, quis rhoncus tellus nisi quis nunc.</p>
+        <p>Sed et elementum neque. Donec feugiat risus non sollicitudin maximus. Phasellus a libero eu dui imperdiet fermentum condimentum ac diam. Donec tempus pretium feugiat. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Integer sem lectus, mollis ut scelerisque id, consequat a leo. Fusce pulvinar rhoncus mi ut porttitor. Nulla maximus efficitur ex ac dictum. Ut sagittis orci sed interdum vulputate. Morbi eget metus et sapien pulvinar semper non sit amet ipsum. Aliquam erat volutpat. Nunc sagittis nisl ipsum, sit amet ultricies nisl posuere a. Phasellus nisi sapien, condimentum vitae porttitor sed, dignissim facilisis justo. Vestibulum sed hendrerit ligula, at sagittis turpis. Etiam tristique tincidunt lacinia. In hac habitasse platea dictumst.a</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: PARQUE DOS PIONEIROS -->
+  <section id="parque" class="section section-teal">
+    <h1 class="section-title">Parque dos Pioneiros</h1>
+    <div class="content-row">
+      <div class="text-col">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sed eros leo. Duis sagittis odio sed ligula egestas, iaculis dictum felis sollicitudin. Vestibulum leo eros, luctus eget nunc sit amet, porttitor porttitor diam. Integer vel neque sed neque molestie rutrum et ac magna. Cras id erat id magna tincidunt elementum semper vel lorem. Maecenas euismod sollicitudin neque et feugiat. Curabitur facilisis, augue non laoreet tempus, nunc lacus viverra dolor, a varius tellus purus eu est. Vestibulum hendrerit diam ut sapien sagittis euismod. Suspendisse tincidunt, urna quis consequat imperdiet, ex orci venenatis purus, quis rhoncus tellus nisi quis nunc.</p>
+        <p>Sed et elementum neque. Donec feugiat risus non sollicitudin maximus. Phasellus a libero eu dui imperdiet fermentum condimentum ac diam. Donec tempus pretium feugiat. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Integer sem lectus, mollis ut scelerisque id, consequat a leo. Fusce pulvinar rhoncus mi ut porttitor. Nulla maximus efficitur ex ac dictum. Ut sagittis orci sed interdum vulputate. Morbi eget metus et sapien pulvinar semper non sit amet ipsum. Aliquam erat volutpat. Nunc sagittis nisl ipsum, sit amet ultricies nisl posuere a. Phasellus nisi sapien, condimentum vitae porttitor sed, dignissim facilisis justo. Vestibulum sed hendrerit ligula, at sagittis turpis. Etiam tristique tincidunt lacinia. In hac habitasse platea dictumst.a</p>
+      </div>
+      <div class="image-col">
+        <div class="img-placeholder">Imagem do parque</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: FASES -->
+  <section id="fases" class="section section-white">
+    <h1 class="section-title">Fases</h1>
+    <div class="fases-timeline">
+      <div class="fase-item" data-anime="fade-up">
+        <div class="fase-number" style="background-color: #f59e0b; color: white;">1</div>
+        <div class="fase-title">ANALYSIS</div>
+        <p>Deep dive into requirements, gather user needs, and define flows.</p>
+      </div>
+      <div class="fase-item" data-anime="fade-up">
+        <div class="fase-number" style="background-color: #fbbf24; color: #000;">2</div>
+        <div class="fase-title">PLANNING</div>
+        <p>Set project foundation, define goals, create roadmap.</p>
+      </div>
+      <div class="fase-item" data-anime="fade-up">
+        <div class="fase-number" style="background-color: #3b82f6; color: white;">3</div>
+        <div class="fase-title">DESIGN</div>
+        <p>Create website visuals, layout, and user interface.</p>
+      </div>
+      <div class="fase-item" data-anime="fade-up">
+        <div class="fase-number" style="background-color: #10b981; color: white;">4</div>
+        <div class="fase-title">DEVELOPMENT</div>
+        <p>Bring design to life using coding and technologies.</p>
+      </div>
+      <div class="fase-item" data-anime="fade-up">
+        <div class="fase-number" style="background-color: #ef4444; color: white;">5</div>
+        <div class="fase-title">CONTENT CREATION</div>
+        <p>Develop engaging and relevant content for the website.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 6: AGENDAS -->
+  <section id="agenda" class="section section-blue">
+    <h1 class="section-title">Agendas</h1>
+    <div class="agendas-container">
+      <div class="agenda-card" data-anime="fade-left">
+        <div class="agenda-header">PIONEIROS</div>
+        <div class="agenda-body">
+          <strong>Oficina sobre o Planmob em Taquari</strong><br>
+          Data: <strong>20/02</strong><br>
+          Horário: <strong>08:00 h</strong>
+        </div>
+      </div>
+      <div class="agenda-card" data-anime="fade-up">
+        <div class="agenda-header">PIONEIROS</div>
+        <div class="agenda-body">
+          <strong>Oficina sobre o Planmob em Taquari</strong><br>
+          Data: <strong>20/02</strong><br>
+          Horário: <strong>08:00 h</strong>
+        </div>
+      </div>
+      <div class="agenda-card" data-anime="fade-right">
+        <div class="agenda-header">PIONEIROS</div>
+        <div class="agenda-body">
+          <strong>Oficina sobre o Planmob em Taquari</strong><br>
+          Data: <strong>20/02</strong><br>
+          Horário: <strong>08:00 h</strong>
+        </div>
+      </div>
+    </div>
+    <button class="btn-eventos">Eventos anteriores</button>
+  </section>
+
+  <!-- SEÇÃO 7: DOCUMENTOS -->
+  <section id="documentos" class="section section-white">
+    <h1 class="section-title">Documentos</h1>
+    <table class="documents-table">
+      <thead>
+        <tr>
+          <th>Documento</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Documento 1</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 2</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 3</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 4</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 5</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 6</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 7</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 8</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 9</td><td><button>Download</button></td></tr>
+        <tr><td>Documento 10</td><td><button>Download</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SEÇÃO 8: CONSULTA ONLINE -->
+  <section id="consulta" class="section section-gray">
+    <h1 class="section-title">Consulta online</h1>
+    <div class="content-row">
+      <div class="form-container">
+        <input type="text" class="form-input" placeholder="Nome">
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="Telefone">
+          <input type="email" class="form-input" placeholder="E-mail">
+        </div>
+        <textarea class="form-textarea" placeholder="Texto"></textarea>
+        <button class="btn-submit">Enviar</button>
+      </div>
+      <div class="image-col">
+        <div class="img-placeholder">Imagem de consulta</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 9: VÍDEOS -->
+  <section id="videos" class="section section-orange">
+    <h1 class="section-title">Vídeos</h1>
+    <div class="videos-grid">
+      <div class="video-card" data-anime="fade-up">
+        <div class="video-play">▶</div>
+      </div>
+      <div class="video-card" data-anime="fade-up">
+        <div class="video-play">▶</div>
+      </div>
+      <div class="video-card" data-anime="fade-up">
+        <div class="video-play

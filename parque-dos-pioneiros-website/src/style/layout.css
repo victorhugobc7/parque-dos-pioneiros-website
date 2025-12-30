@@ -1,0 +1,8 @@
+ .g-section-full{
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 100px;
+      box-sizing: border-box;
+    }

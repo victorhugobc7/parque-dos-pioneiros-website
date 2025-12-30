@@ -1,0 +1,35 @@
+/* src/sections/slider/style.css */
+.slider-section {
+  min-height: 100vh !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.slider-section .swiper {
+  width: 100%;
+  height: 100vh;
+}
+
+.slider-section .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Estilo opcional para os pontos */
+.slider-section .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.slider-section .swiper-pagination-bullet-active {
+  background: white;
+  width: 24px;
+}
